@@ -50,9 +50,14 @@ dataloader = DataLoader(
 model = models.resnet18(pretrained=True)
 
 # Cambiar última capa
-model.fc = nn.Linear(
-    model.fc.in_features,
-    2
+model.fc = nn.Sequential(
+
+    nn.Dropout(0.5),
+
+    nn.Linear(
+        model.fc.in_features,
+        2
+    )
 )
 
 # ============================================

@@ -77,11 +77,15 @@ cnn_model = models.resnet18(
     pretrained=False
 )
 
-cnn_model.fc = nn.Linear(
-    cnn_model.fc.in_features,
-    2
-)
+cnn_model.fc = nn.Sequential(
 
+    nn.Dropout(0.5),
+
+    nn.Linear(
+        cnn_model.fc.in_features,
+        2
+    )
+)
 cnn_model.load_state_dict(
     torch.load(
         "models/cafeteria_model.pth",
@@ -213,7 +217,7 @@ if uploaded_file is not None:
     # DECISIÓN FINAL
     # ========================================
 
-    if ocupacion >= 20:
+    if ocupacion >= 50:
 
         estado_final = "Llena"
 
